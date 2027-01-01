@@ -34,6 +34,7 @@ h1{margin:0;font-size:clamp(34px,9.5vw,52px);line-height:1.05}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,360px)}
 .menu button{padding:10px 8px;min-height:50px;border:0;border-radius:99px;background:#250b1c80;color:var(--ink);font-size:16px;font-weight:600;box-shadow:inset 0 0 0 1.500px #f6c3c680}
 .menu #open{background:var(--grape);color:#250b1c;box-shadow:none}
+.menu #open.shut{background:#250b1c59;color:#f6c3c6b3;box-shadow:inset 0 0 0 1.500px #f6c3c640}
 #mid{margin-bottom:12px;padding:12px 26px;min-height:52px;border:0;border-radius:99px;background:#fff0ee;color:#7a1f41;font-weight:600;box-shadow:0 0 0 5px #fff0ee40}
 #mid[hidden]{display:none}
 .space{flex:1 0 215px}
@@ -70,9 +71,9 @@ h1{margin:0;font-size:clamp(34px,9.5vw,52px);line-height:1.05}
 <div class="bunch">
 <svg width="120" height="58" viewBox="0 0 120 58" aria-hidden="true"><path d="M60 58Q58 28 70 6" fill="none" stroke="#c98a5e" stroke-width="6" stroke-linecap="round"/><path d="M62 34Q34 42 12 24Q22 20 20 8Q36 14 44 6Q60 14 62 34Z" fill="#7f9c3c"/><path d="M62 34Q40 28 20 8Q36 14 44 6Q60 14 62 34Z" fill="#9dbb50"/></svg>
 <div id="grapes"></div></div>
-<p id="wish" aria-live="polite">Estas uvas son para las 12. Mientras tanto, hay algo para usted.</p>
+<p id="wish" aria-live="polite">Estas uvas son para las 12. Mientras tanto, juegue un rato.</p>
 <button id="mid" hidden>Abrir su carta</button>
-<div class="menu"><button id="open">Ver el álbum</button><button id="bgame">Atrapar corazones</button><button id="bscr">Raspar y descubrir</button><button id="bhug">Mandar un abrazo</button></div>
+<div class="menu"><button id="open" class="shut">Álbum a las 12</button><button id="bgame">Atrapar corazones</button><button id="bscr">Raspar y descubrir</button><button id="bhug">Mandar un abrazo</button></div>
 <div class="space"></div>
 </main>
 <style>
@@ -118,7 +119,7 @@ figcaption{font:500 20px/1.25 Fraunces,Georgia,serif;text-align:center;text-wrap
 #lock{margin:-6px 0 0;color:var(--soft);font-size:15px}
 #album #toletter.shut{background:#250b1c;color:var(--soft);border:1.500px solid #f6c3c680;font-variant-numeric:tabular-nums}
 #grapes.shut .g{filter:saturate(.55) brightness(.8)}
-#toletter.no,.g.no{animation:no .4s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#toletter.no,.g.no,#open.no{animation:no .4s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .days p{margin:0;font-size:18px}.days .big{margin:-6px 0 -12px}
 .heart{position:relative;width:min(66vw,36vh,300px);animation:beat 1.400s ease-in-out infinite}
 .heart svg{display:block;width:100%}.heart b{position:absolute;inset:0 0 14%;display:grid;place-items:center;font:500 clamp(54px,11vh,86px)/1 Fraunces,Georgia,serif;color:#fff0ee}
@@ -238,7 +239,7 @@ const mark=()=>{const n=at();$('pos').textContent=n+1+' de 7';$('prev').disabled
 roll.addEventListener('scroll',mark,{passive:true});
 $('prev').onclick=()=>turn(at()-1);$('next').onclick=()=>turn(at()+1);
 $('album').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();turn(at()+d)}});
-$('open').onclick=()=>{$('album').showModal();const top=()=>{roll.scrollTo({left:0,behavior:'instant'});mark()};$('next').focus({preventScroll:true});top();requestAnimationFrame(top);setTimeout(top,80)};
+$('open').onclick=()=>{if(!free()){const b=$('open');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('wish').textContent='Todavía no, bebé. El álbum también se abre a las 12.';return}$('album').showModal();const top=()=>{roll.scrollTo({left:0,behavior:'instant'});mark()};$('next').focus({preventScroll:true});top();requestAnimationFrame(top);setTimeout(top,80)};
 $('mid').onclick=()=>{if(free())$('letter').showModal()};
 $('album').addEventListener('close',()=>$('vid').pause());
 const free=()=>NOW()>=ME;
@@ -284,7 +285,7 @@ let last=NOW();
 const days=n=>Math.floor((n-6*36e5)/864e5)-Date.UTC(2025,8,16)/864e5;
 const clock=()=>{const n=NOW();$('dn').textContent=days(n);$('dl').textContent=Math.max(472,days(n));$('ta').textContent=fa.format(n);
  $('count').textContent=n<ME?`Nuestro 2027 llega en ${left(ME-n)}`:'Ya es 2027, bebé';
- $('toletter').classList.toggle('shut',!free());$('toletter').textContent=!free()?'Las uvas en '+left(ME-n):on.size<12?'Ir a las uvas':'Abrir la carta';$('grapes').classList.toggle('shut',!free());if(free()){$('lock').textContent='Ya son las 12.';if(!on.size&&$('wish').textContent!=GO)$('wish').textContent=GO}
+ $('toletter').classList.toggle('shut',!free());$('toletter').textContent=!free()?'Las uvas en '+left(ME-n):on.size<12?'Ir a las uvas':'Abrir la carta';$('grapes').classList.toggle('shut',!free());$('open').classList.toggle('shut',!free());const ot=free()?'Ver el álbum':'Álbum a las 12';if($('open').textContent!=ot)$('open').textContent=ot;if(free()){$('lock').textContent='Ya son las 12.';if(!on.size&&$('wish').textContent!=GO)$('wish').textContent=GO}
  const sec=Math.ceil((ME-n)/1000),bg=$('big10');
  if(sec>0&&sec<=10&&$('cover').classList.contains('off')){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(bg.textContent!=sec){bg.hidden=false;bg.innerHTML=`<span>${sec}</span>`;if(ac)ring(72,.2,.7)}}else bg.hidden=true;
  if(last<ME&&n>=ME){if($('cover').classList.contains('off')){document.querySelectorAll('dialog[open]').forEach(d=>d.close());show();chimes();$('wish').textContent=GO}}last=n};
