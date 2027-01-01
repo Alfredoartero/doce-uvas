@@ -35,9 +35,11 @@ h1{margin:0;font-size:clamp(34px,9.5vw,52px);line-height:1.05}
 .g:active{transform:scale(.9)}
 .g.on{background:#ffffff14;box-shadow:inset 0 0 0 1.5px #ffffff59}
 #wish{margin:20px 0 0;min-height:3.9em;max-width:22em;font-size:22px;line-height:1.3;text-wrap:balance}
-#open{padding:12px 26px;min-height:48px;border:0;border-radius:99px;background:var(--grape);color:#250b1c;font-weight:600}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,360px)}
+.menu button{padding:10px 8px;min-height:50px;border:0;border-radius:99px;background:#250b1c80;color:var(--ink);font-size:16px;font-weight:600;box-shadow:inset 0 0 0 1.500px #f6c3c680}
+.menu #open{background:var(--grape);color:#250b1c;box-shadow:none}
 #mid{margin-bottom:12px;padding:12px 26px;min-height:52px;border:0;border-radius:99px;background:#fff0ee;color:#7a1f41;font-weight:600;box-shadow:0 0 0 5px #fff0ee40}
-#open[hidden],#mid[hidden]{display:none}
+#mid[hidden]{display:none}
 .space{flex:1 0 215px}
 .land{left:0;right:0;bottom:0;height:215px;pointer-events:none}
 .land svg{position:absolute;bottom:24px}
@@ -74,7 +76,7 @@ h1{margin:0;font-size:clamp(34px,9.5vw,52px);line-height:1.05}
 <div id="grapes"></div></div>
 <p id="wish" aria-live="polite">Estas uvas son para las 12. Mientras tanto, hay algo para usted.</p>
 <button id="mid" hidden>Abrir su carta</button>
-<button id="open">Ver el álbum</button>
+<div class="menu"><button id="open">Ver el álbum</button><button id="bgame">Atrapar corazones</button><button id="bscr">Raspar y descubrir</button><button id="bhug">Mandar un abrazo</button></div>
 <div class="space"></div>
 </main>
 <style>
@@ -142,6 +144,28 @@ figcaption{font:500 20px/1.25 Fraunces,Georgia,serif;text-align:center;text-wrap
 </div>
 <nav><button id="prev" aria-label="Foto anterior">←</button><span id="pos">1 de 7</span><button id="next" autofocus aria-label="Foto siguiente">→</button></nav>
 </dialog>
+<style>
+.dk{background:#6b1d3d;color:var(--ink);text-align:center;padding:26px 20px}
+.dk p{min-height:3em;text-wrap:balance;margin:0 0 12px}
+.dk .back,.dk .go{display:inline-grid;place-items:center;min-height:48px;padding:0 24px;margin:6px 4px 0;border-radius:99px;font:600 16px Figtree,sans-serif;text-decoration:none;background:none!important;color:var(--ink)!important;border:1.500px solid #ffffff80}
+.dk .go{background:var(--grape)!important;color:#250b1c!important;border:0}.dk .go[hidden]{display:none}
+#field{display:block;position:static;width:100%;height:min(50vh,380px);border-radius:6px;background:linear-gradient(#250b1c,#a53650);touch-action:none;pointer-events:auto;margin-bottom:12px}
+.card{position:relative;height:210px;margin-bottom:12px;border-radius:6px;overflow:hidden;background:#fff3f0;color:#7a1f41;display:grid;place-items:center;padding:16px}
+.card b{font:500 29px/1.15 Fraunces,Georgia,serif;text-wrap:balance}
+#foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;pointer-events:auto;cursor:grab;transition:opacity .6s}
+#hold{display:block;width:210px;margin:0 auto 14px;padding:0;border:0!important;background:none!important;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#hold svg{display:block;width:100%;pointer-events:none}
+#big10{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:#250b1cd9;font:500 min(58vw,50vh)/1 Fraunces,Georgia,serif;font-variant-numeric:lining-nums;color:var(--ink);pointer-events:none}
+#big10[hidden]{display:none}#big10 span{animation:pop 1s ease-out}@keyframes pop{0%{transform:scale(1.500);opacity:0}25%{transform:scale(1);opacity:1}}
+#deseo textarea{width:100%;min-height:110px;padding:14px;border:0;border-radius:6px;background:#fff3f0;color:#3a1028;font:17px/1.45 Figtree,sans-serif;resize:none;margin-bottom:6px}
+.star{position:fixed;z-index:3;left:50%;bottom:30%;width:26px;height:26px;border-radius:50%;background:radial-gradient(#fff 0 22%,#ffe3a8 40%,#0000 70%);animation:up 5s ease-in forwards;pointer-events:none}
+@keyframes up{to{transform:translate(70px,-85vh) scale(.25);opacity:.2}}
+</style>
+<dialog id="game" class="dk" aria-labelledby="gt"><h2 id="gt" tabindex="-1" autofocus style="outline:0">Atrape 16 corazones</h2><p id="gmsg" aria-live="polite">Tóquelos antes de que se caigan.</p><canvas id="field"></canvas><button class="back">Volver</button></dialog>
+<dialog id="scratch" class="dk" aria-labelledby="st"><h2 id="st" tabindex="-1" autofocus style="outline:0">Raspe con el dedo</h2><p>Hay algo escondido aquí abajo.</p><div class="card"><b>AMOOOOOOOOR.<br>Ahora me toca a mí decírselo.</b><canvas id="foil"></canvas></div><button class="back">Volver</button></dialog>
+<dialog id="hug" class="dk" aria-labelledby="ht"><h2 id="ht" tabindex="-1" autofocus style="outline:0">Un abrazo a distancia</h2><p id="hmsg" aria-live="polite">Deje el dedo en el corazón hasta que se llene.</p><button id="hold" aria-label="Mantener presionado para mandar un abrazo"><svg viewBox="0 0 200 180"><defs><clipPath id="hc"><path d="M100 172C40 130 8 96 8 56 8 26 30 8 56 8c20 0 35 11 44 28C109 19 124 8 144 8c26 0 48 18 48 48 0 40-32 74-92 116z"/></clipPath></defs><path d="M100 172C40 130 8 96 8 56 8 26 30 8 56 8c20 0 35 11 44 28C109 19 124 8 144 8c26 0 48 18 48 48 0 40-32 74-92 116z" fill="#3d1029"/><g clip-path="url(#hc)"><rect id="fill" y="180" width="200" height="180" fill="#ff7d8c"/></g><path d="M100 172C40 130 8 96 8 56 8 26 30 8 56 8c20 0 35 11 44 28C109 19 124 8 144 8c26 0 48 18 48 48 0 40-32 74-92 116z" fill="none" stroke="#f6c3c6" stroke-width="4"/></svg></button><a class="go" id="hwa" hidden target="_blank" rel="noopener" href="https://wa.me/?text=Amor%2C%20le%20acabo%20de%20mandar%20un%20abrazo%20%E2%9D%A4%EF%B8%8F">Avisarle por WhatsApp</a><button class="back">Volver</button></dialog>
+<dialog id="deseo" class="dk" aria-labelledby="dt"><h2 id="dt" tabindex="-1" autofocus style="outline:0">Ahora pida el suyo</h2><p>Escriba un deseo para 2027 y suéltelo al cielo. No se guarda en ningún lado: solo usted sabe qué pidió.</p><textarea id="dtext" maxlength="200" aria-label="Su deseo para 2027"></textarea><button class="go" id="dgo">Soltarlo al cielo</button></dialog>
+<div id="big10" hidden aria-hidden="true"></div>
 <dialog id="letter" aria-labelledby="lt">
 <h2 id="lt" tabindex="-1" autofocus style="outline:0">Monserrath, bebé:</h2>
 <p>Si está leyendo esto, ya es 2027. Esta noche no nos pudimos ver, y me hizo falta tenerla al lado para el abrazo de las doce. Por eso le hice esto, para estar con usted de alguna forma.</p>
@@ -157,13 +181,14 @@ figcaption{font:500 20px/1.25 Fraunces,Georgia,serif;text-align:center;text-wrap
 #vales{background:#6b1d3d;color:var(--ink)}
 #vales h2{text-align:center}#vales>p{text-align:center}
 #vales .tk{display:grid;place-items:center;align-content:center;width:100%;min-height:118px;margin:0 0 14px;padding:16px 34px;border:0;border-radius:4px;text-align:center;color:#3a1028;background:radial-gradient(circle at 0 50%,#0000 13px,#fff3f0 14px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 13px,#fff3f0 14px) right/51% 100% no-repeat}
+#vales .tk a{margin-top:10px;padding:9px 22px;border-radius:99px;background:#3a1028;color:#fff3f0;font-weight:600;font-size:15px;text-decoration:none}
 #vales .tk b{font:500 23px/1.15 Fraunces,Georgia,serif;text-wrap:balance}#vales .tk span{font-size:15px;margin-top:6px}
 #vales .tk.hid{color:#250b1c;background:radial-gradient(circle at 0 50%,#0000 13px,#d3e58c 14px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 13px,#d3e58c 14px) right/51% 100% no-repeat}
 #vales #vclose{display:block;margin:18px auto 0;background:none;color:var(--ink);border-color:#ffffff80}
 </style>
 <dialog id="vales" aria-labelledby="vt"><h2 id="vt" tabindex="-1" autofocus style="outline:0">Sus vales para 2027</h2>
-<p>Toque cada uno para descubrirlo. Para cobrarlo, mándeme una captura.</p>
-<div id="tks"></div><button id="vclose">Ver los fuegos</button></dialog>
+<p>Toque cada uno para descubrirlo. Para cobrarlo, dele a Cobrar y mándemelo por WhatsApp.</p>
+<div id="tks"></div><button id="vclose">Pedir un deseo</button></dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -224,11 +249,36 @@ $('toletter').onclick=()=>{if(free()){$('album').close();if(on.size==12)$('lette
 $('close').onclick=()=>{$('letter').close();show()};
 const V=[['Vale por un abrazo','El que le quedé debiendo a medianoche. Largo y sin prisa.'],['Vale por nuestra primera foto juntos','Para completar el álbum.'],['Vale por muchas citas','Válido todo 2027. Se puede cobrar más de una vez.']];
 const won=new Set();
-const tix=()=>{$('tks').innerHTML=V.map(([a,b],i)=>won.has(i)?`<button class="tk" id="t${i}"><b>${a}</b><span>${b}</span></button>`:`<button class="tk hid" id="t${i}"><b>Regalo ${i+1}</b><span>Toque para abrir</span></button>`).join('')};tix();
-$('tks').onclick=e=>{const b=e.target.closest('.tk');if(!b)return;won.add(+b.id.slice(1));tix();$(b.id).focus({preventScroll:true})};
+const tix=()=>{$('tks').innerHTML=V.map(([a,b],i)=>won.has(i)?`<div class="tk" id="t${i}" tabindex="-1"><b>${a}</b><span>${b}</span><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Amor, quiero cobrar mi "+a.toLowerCase()+" 🍇")}">Cobrar</a></div>`:`<button class="tk hid" id="t${i}"><b>Regalo ${i+1}</b><span>Toque para abrir</span></button>`).join('')};tix();
+$('tks').onclick=e=>{const b=e.target.closest('.tk.hid');if(!b)return;won.add(+b.id.slice(1));tix();$(b.id).focus({preventScroll:true})};
 $('gift').onclick=()=>{$('letter').close();$('vales').showModal()};
-$('vclose').onclick=()=>{$('vales').close();show()};
+$('vclose').onclick=()=>{$('vales').close();$('deseo').showModal()};
 $('again').onclick=()=>{$('letter').close();won.clear();tix();on.clear();paint();save();$('wish').textContent=GO};
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelector('main').addEventListener('pointerdown',e=>{if(!e.target.closest('button'))boom(false,e.clientX,e.clientY+scrollY)});
+// juego
+const gc=$('field'),gx=gc.getContext('2d');let gw,gh,F=[],got=0,going=false,born=0;
+const heart=(c,x,y,r,col)=>{c.save();c.translate(x,y);c.scale(r/16,r/16);c.fillStyle=col;c.beginPath();c.moveTo(0,14);c.bezierCurveTo(-22,-2,-14,-17,-5,-14);c.quadraticCurveTo(-1,-13,0,-8);c.quadraticCurveTo(1,-13,5,-14);c.bezierCurveTo(14,-17,22,-2,0,14);c.fill();c.restore()};
+const step=t=>{if(!$('game').open){going=false;return}
+ if(got<16&&t-born>620){born=t;F.push({x:30+Math.random()*(gw-60),y:-20,v:1.300+Math.random()*1.200,r:19+Math.random()*7,c:['#ff7d8c','#ffb3bd','#d3e58c'][Math.random()*3|0],d:0})}
+ gx.clearRect(0,0,gw,gh);for(const f of F){if(f.d){f.d-=.05;f.r+=1.600;gx.globalAlpha=Math.max(0,f.d)}else{f.y+=f.v;gx.globalAlpha=1}heart(gx,f.x,f.y,f.r,f.c)}
+ gx.globalAlpha=1;F=F.filter(f=>f.y<gh+40&&(f.d>0||!f.hit));requestAnimationFrame(step)};
+$('bgame').onclick=()=>{$('game').showModal();const d=Math.min(devicePixelRatio||1,2);gw=gc.clientWidth;gh=gc.clientHeight;gc.width=gw*d;gc.height=gh*d;gx.setTransform(d,0,0,d,0,0);F=[];got=0;born=0;$('gmsg').textContent='Tóquelos antes de que se caigan.';if(!going){going=true;requestAnimationFrame(step)}};
+gc.onpointerdown=e=>{const b=gc.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const f=F.filter(f=>!f.hit&&Math.hypot(f.x-x,f.y-y)<f.r+20).pop();if(!f||got>=16)return;f.hit=1;f.d=1;got++;if(ac)ring(67+[0,2,4,5,7,9,11,12][got%8],.14,.8);
+ $('gmsg').textContent=got<16?got+' de 16':'¡16 de 16! Como el 16 de septiembre, el día que empezamos.';if(got==16)for(let i=0;i<14;i++)F.push({x:Math.random()*gw,y:Math.random()*gh*.7,v:.800,r:16,c:'#ff7d8c',d:0})};
+// raspadito
+const fo=$('foil'),fx=fo.getContext('2d');let rub=new Set(),pv=null;
+$('bscr').onclick=()=>{$('scratch').showModal();const b=fo.getBoundingClientRect();fo.width=b.width;fo.height=b.height;fo.style.opacity=1;fo.style.pointerEvents='auto';rub=new Set();fx.globalCompositeOperation='source-over';const g=fx.createLinearGradient(0,0,b.width,b.height);g.addColorStop(0,'#c9788a');g.addColorStop(.5,'#f0b3b9');g.addColorStop(1,'#b85f76');fx.fillStyle=g;fx.fillRect(0,0,b.width,b.height);for(let y=24;y<b.height;y+=44)for(let x=(y/44|0)%2?24:50;x<b.width;x+=54)heart(fx,x,y,8,'#ffffff55');fx.globalCompositeOperation='destination-out';fx.lineWidth=46;fx.lineCap='round'};
+const rubAt=e=>{const b=fo.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;fx.beginPath();fx.moveTo(pv?pv[0]:x,pv?pv[1]:y);fx.lineTo(x+.1,y);fx.stroke();pv=[x,y];rub.add((x/30|0)+'_'+(y/30|0));if(rub.size>fo.width*fo.height/900*.5){fo.style.opacity=0;fo.style.pointerEvents='none'}};
+fo.onpointerdown=e=>{pv=null;try{fo.setPointerCapture(e.pointerId)}catch{}rubAt(e)};fo.onpointermove=e=>{if(pv&&e.buttons)rubAt(e)};fo.onpointerup=()=>{pv=null};
+// abrazo
+let hv=0,hd=false,ht=0;const lvl=()=>$('fill').setAttribute('y',180-hv*178);
+const pump=t=>{const dt=Math.min(50,t-ht);ht=t;hv=Math.max(0,Math.min(1,hv+(hd?dt/2800:-dt/900)));lvl();if(hv>=1){hd=false;$('hmsg').textContent='Abrazo enviado. Hasta aquí lo sentí.';$('hwa').hidden=false;try{navigator.vibrate?.([80,60,160])}catch{}if(ac)[72,76,79,84].forEach((m,i)=>setTimeout(()=>ring(m,.14,1.800),i*130));return}if(hd||hv>0)requestAnimationFrame(pump)};
+const press=e=>{e.preventDefault();if(hd||hv>=1)return;const idle=hv==0;hd=true;if(idle){ht=performance.now();requestAnimationFrame(pump)}},rel=()=>{hd=false};
+const hb=$('hold');hb.onpointerdown=press;hb.onpointerup=hb.onpointercancel=hb.onpointerleave=rel;hb.oncontextmenu=e=>e.preventDefault();hb.onkeydown=e=>{if(e.key==' '||e.key=='Enter')press(e)};hb.onkeyup=rel;
+$('bhug').onclick=()=>{hv=0;hd=false;lvl();$('hwa').hidden=true;$('hmsg').textContent='Deje el dedo en el corazón hasta que se llene.';$('hug').showModal()};
+// deseo
+$('dgo').onclick=()=>{const e=$('dtext');if(!e.value.trim()){e.focus();return}e.value='';$('deseo').close();scrollTo(0,0);const q=document.createElement('i');q.className='star';document.body.append(q);$('wish').textContent='Su deseo ya va para el cielo.';setTimeout(()=>{q.remove();show()},still?50:4300)};
 const ME=Date.UTC(2027,0,1,6);
 const f=z=>new Intl.DateTimeFormat('es-SV',{timeZone:z,hour:'numeric',minute:'2-digit',hour12:true});
 const fa=f('America/El_Salvador');
@@ -238,6 +288,8 @@ const days=n=>Math.floor((n-6*36e5)/864e5)-Date.UTC(2025,8,16)/864e5;
 const clock=()=>{const n=Date.now();$('dn').textContent=days(n);$('dl').textContent=Math.max(472,days(n));$('ta').textContent=fa.format(n);
  $('count').textContent=n<ME?`Nuestro 2027 llega en ${left(ME-n)}`:'Ya es 2027, bebé';
  $('toletter').classList.toggle('shut',!free());$('toletter').textContent=!free()?'Las uvas en '+left(ME-n):on.size<12?'Ir a las uvas':'Abrir la carta';$('grapes').classList.toggle('shut',!free());if(free()){$('lock').textContent='Ya son las 12.';if(!on.size&&$('wish').textContent!=GO)$('wish').textContent=GO}
+ const sec=Math.ceil((ME-n)/1000),bg=$('big10');
+ if(sec>0&&sec<=10&&$('cover').classList.contains('off')){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(bg.textContent!=sec){bg.hidden=false;bg.innerHTML=`<span>${sec}</span>`;if(ac)ring(72,.2,.7)}}else bg.hidden=true;
  if(last<ME&&n>=ME){if($('cover').classList.contains('off')){document.querySelectorAll('dialog[open]').forEach(d=>d.close());show();chimes();$('wish').textContent=GO}}last=n};
 clock();setInterval(clock,1000);
 const ro=new ResizeObserver(size);ro.observe(cv);
