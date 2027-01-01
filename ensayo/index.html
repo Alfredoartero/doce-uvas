@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prueba de las doce</title>
-<meta name="claude:search" content="Copia de prueba que simula la medianoche a los 12 segundos de abrir el sobre. Tarjeta interactiva de Año Nuevo en español, un regalo virtual de Alfredo para Monserrath. Se abre un sobre, suena una melodía suave y, a la medianoche, al tocar cada una de las doce uvas aparece un deseo y estalla un fuego artificial; antes hay un álbum de fotos con video y los días de novios, y al final una carta con vales de regalo. Cielo nocturno color vino y rosa, con volcanes y un pueblo con las luces encendidas.">
+<meta name="claude:search" content="Copia de prueba que simula la medianoche al terminar los juegos. Tarjeta interactiva de Año Nuevo en español, un regalo virtual de Alfredo para Monserrath. Se abre un sobre, suena una melodía suave y, a la medianoche, al tocar cada una de las doce uvas aparece un deseo y estalla un fuego artificial; antes hay un álbum de fotos con video y los días de novios, y al final una carta con vales de regalo. Cielo nocturno color vino y rosa, con volcanes y un pueblo con las luces encendidas.">
 <meta name="robots" content="noindex,nofollow,noimageindex">
 <meta name="theme-color" content="#250b1c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='13' fill='%23a9c456'/%3E%3Ccircle cx='11' cy='12' r='3' fill='%23fbffe0'/%3E%3C/svg%3E">
@@ -31,7 +31,11 @@ h1{margin:0;font-size:clamp(34px,9.5vw,52px);line-height:1.05}
 .g:active{transform:scale(.9)}
 .g.on{background:#ffffff14;box-shadow:inset 0 0 0 1.5px #ffffff59}
 #wish{margin:20px 0 0;min-height:3.9em;max-width:22em;font-size:22px;line-height:1.3;text-wrap:balance}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,360px)}
+.menu{display:grid;gap:9px;width:min(100%,320px)}.menu[hidden],.menu button[hidden]{display:none}
+.menu button{display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left}.menu #open{justify-content:center}
+.menu i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:#250b1c;color:var(--ink)}
+.menu .now{background:var(--grape);color:#250b1c;box-shadow:none}.menu .done i{background:#bd4762}
+.menu .lk{background:#250b1c40;color:#f6c3c699;box-shadow:inset 0 0 0 1.500px #f6c3c633}.menu .lk i{background:#250b1c80;color:#f6c3c699}
 .menu button{padding:10px 8px;min-height:50px;border:0;border-radius:99px;background:#250b1c80;color:var(--ink);font-size:16px;font-weight:600;box-shadow:inset 0 0 0 1.500px #f6c3c680}
 .menu #open{background:var(--grape);color:#250b1c;box-shadow:none}
 .menu #open.shut{background:#250b1c59;color:#f6c3c6b3;box-shadow:inset 0 0 0 1.500px #f6c3c640}
@@ -71,9 +75,9 @@ h1{margin:0;font-size:clamp(34px,9.5vw,52px);line-height:1.05}
 <div class="bunch">
 <svg width="120" height="58" viewBox="0 0 120 58" aria-hidden="true"><path d="M60 58Q58 28 70 6" fill="none" stroke="#c98a5e" stroke-width="6" stroke-linecap="round"/><path d="M62 34Q34 42 12 24Q22 20 20 8Q36 14 44 6Q60 14 62 34Z" fill="#7f9c3c"/><path d="M62 34Q40 28 20 8Q36 14 44 6Q60 14 62 34Z" fill="#9dbb50"/></svg>
 <div id="grapes"></div></div>
-<p id="wish" aria-live="polite">Estas uvas son para las 12. Mientras tanto, juegue un rato.</p>
+<p id="wish" aria-live="polite">Las uvas son a las 12. Mientras tanto, empiece por el primer juego.</p>
 <button id="mid" hidden>Abrir su carta</button>
-<div class="menu"><button id="open" class="shut">Álbum a las 12</button><button id="bgame">Atrapar corazones</button><button id="bscr">Raspar y descubrir</button><button id="bhug">Mandar un abrazo</button></div>
+<div class="menu" id="menu"><button id="bgame"><i>1</i>Atrapar corazones</button><button id="bscr"><i>2</i>Raspar y descubrir</button><button id="bhug"><i>3</i>Mandar un abrazo</button><button id="open" hidden>Ver el álbum</button></div>
 <div class="space"></div>
 </main>
 <style>
@@ -87,9 +91,9 @@ h1{margin:0;font-size:clamp(34px,9.5vw,52px);line-height:1.05}
 #mus.mute path:last-child{display:none}
 </style>
 <button id="mus" aria-label="Música" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff0ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l5-4v14l-5-4H3z"/><path d="M15 8q2 3 0 6M17.500 5.500q4 5.500 0 11"/></svg></button>
-<button id="cover"><b>Para mi bebé,<br>Monserrath</b>
+<button id="skip" style="position:fixed;z-index:4;left:12px;top:12px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:#250b1c;font-size:14px">Saltar</button><button id="cover"><b>Para mi bebé,<br>Monserrath</b>
 <svg viewBox="0 0 340 220" aria-hidden="true"><path d="M8 20h324v192H8z" fill="#e9b3ae"/><path d="M8 212L150 104h40l142 108z" fill="#fbdcd6"/><path d="M8 20l138 100L8 212zM332 20L194 120l138 92z" fill="#f4c8c2"/><path d="M8 20h324L184 132q-14 10-28 0z" fill="#fff0ee"/><circle cx="170" cy="128" r="30" fill="#a53650"/><circle cx="170" cy="128" r="23" fill="#bd4762"/><path d="M170 142q-15-10-15-19 0-7 7-7 5 0 8 5 3-5 8-5 7 0 7 7 0 9-15 19z" fill="#ffe3e0"/></svg>
-<span>Abrir el sobre</span><small>Prueba: las 12 llegan 12 segundos después de abrir</small></button>
+<span>Abrir el sobre</span><small>Prueba: las 12 llegan al terminar los juegos o con Saltar</small></button>
 <style>
 dialog{width:min(92vw,520px);max-height:88vh;overflow:auto;border:0;border-radius:6px;padding:30px 26px;background:#fff3f0;color:#3a1028;box-shadow:0 20px 60px #0009}
 dialog::backdrop{background:#250b1ccc}
@@ -119,7 +123,7 @@ figcaption{font:500 20px/1.25 Fraunces,Georgia,serif;text-align:center;text-wrap
 #lock{margin:-6px 0 0;color:var(--soft);font-size:15px}
 #album #toletter.shut{background:#250b1c;color:var(--soft);border:1.500px solid #f6c3c680;font-variant-numeric:tabular-nums}
 #grapes.shut .g{filter:saturate(.55) brightness(.8)}
-#toletter.no,.g.no,#open.no{animation:no .4s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#toletter.no,.g.no,.menu .no{animation:no .4s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .days p{margin:0;font-size:18px}.days .big{margin:-6px 0 -12px}
 .heart{position:relative;width:min(66vw,36vh,300px);animation:beat 1.400s ease-in-out infinite}
 .heart svg{display:block;width:100%}.heart b{position:absolute;inset:0 0 14%;display:grid;place-items:center;font:500 clamp(54px,11vh,86px)/1 Fraunces,Georgia,serif;color:#fff0ee}
@@ -172,7 +176,7 @@ figcaption{font:500 20px/1.25 Fraunces,Georgia,serif;text-align:center;text-wrap
 <p>El abrazo de hoy se lo quedo debiendo, y se lo pago en cuanto la vea. Para 2027 pido más días con usted cerca. Todo lo demás lo vamos resolviendo los dos.</p>
 <p>Feliz año nuevo, bebé.</p>
 <p class="s">La amo,<br>Alfredo</p>
-<button id="gift">Ver mis regalos</button><button id="close">Ver los fuegos</button><button id="again">Empezar de nuevo</button>
+<button id="gift">Ver mis regalos</button><button id="close" hidden>Ver los fuegos</button><button id="again" hidden>Empezar de nuevo</button>
 </dialog>
 <style>
 #vales{background:#6b1d3d;color:var(--ink)}
@@ -192,7 +196,7 @@ const $=i=>document.getElementById(i);
 const W=['Que nunca falte la salud, para toda su gente.','Que cada mañana traiga un motivo para sonreír.','Que sus planes dejen de ser planes y se vuelvan realidad.','Que nunca deje de decirme AMOOOOOOOOR.','Que nunca falten los antojos ni con quién compartirlos.','Que los días difíciles sean pocos y pasen rápido.','Que se ría hasta que duela la panza.','Que vernos siga siendo lo mejor del día.','Que lo que hagamos juntos nos salga bien.','Que nunca se le olvide cuánto la quiero.','Que este año tengamos muchos más días juntos.','Que el próximo fin de año nos toque juntos.'];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let t0=0;const NOW=()=>Date.UTC(2027,0,1,6)-12000+(t0?Date.now()-t0:0);
-const on=new Set();
+document.getElementById('skip').onclick=e=>{t0=t0||Date.now();e.target.remove()};const on=new Set();
 const GO='Ya son las 12. Toque una uva por cada deseo.';
 let ac,vol,note=0,loop;
 const CH=[[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59],[40,55,60,64],[41,53,57,60],[38,53,57,62],[43,50,55,62]];
@@ -210,7 +214,7 @@ const save=()=>{try{localStorage.setItem('uvas-ensayo',JSON.stringify([...on]))}
 const music=()=>{if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();vol=ac.createGain();vol.gain.value=.8;vol.connect(ac.destination);const dl=ac.createDelay(1),fb=ac.createGain();dl.delayTime.value=.33;fb.gain.value=.26;vol.connect(dl);dl.connect(fb);fb.connect(dl);fb.connect(ac.destination);ac.resume().catch(()=>{});play()}catch{ac=null}};
 document.addEventListener('visibilitychange',()=>{if(!ac)return;clearTimeout(loop);if(document.hidden)ac.suspend();else{ac.resume().catch(()=>{});play();awake()}});
 $('mus').onclick=()=>{if(!ac)return music();const m=$('mus').classList.toggle('mute');vol.gain.value=m?0:.8;$('mus').setAttribute('aria-pressed',!m)};
-const enter=()=>{t0=t0||Date.now();$('cover').classList.add('off');document.querySelector('main').inert=false};
+const enter=()=>{$('cover').classList.add('off');document.querySelector('main').inert=false};
 document.querySelector('main').inert=true;
 $('cover').onclick=()=>{music();awake();enter();setTimeout(()=>boom(true,w/2,h*.2),600)};
 let k=0;
@@ -230,7 +234,14 @@ const boom=(heart,cx=w*(.12+Math.random()*.76),cy=h*(.08+Math.random()*.3))=>{if
   P.push({x:cx,y:cy,a,b,l:1,c:heart?'#ff8f9e':i%4?c:'#fff0ee'})}
  if(!run){run=true;requestAnimationFrame(tick)}};
 const show=()=>{boom(true,w/2,h*.28);for(let i=1;i<9;i++)setTimeout(()=>boom(i%4==0),i*420)};
-const paint=()=>{for(let i=0;i<12;i++)$('g'+i).classList.toggle('on',on.has(i));$('mid').hidden=on.size<12};
+const stp={g:0,s:0},keep=()=>{try{localStorage.setItem('uvas-ensayo-pasos',JSON.stringify(stp))}catch{}};
+const SAY=['Las uvas son a las 12. Mientras tanto, empiece por el primer juego.','Uno listo. Ahora raspe a ver qué hay.','Solo falta una cosa: un abrazo.','Juegos terminados. Ahora a esperar las 12, que viene lo mejor.'],GM=['bgame','bscr','bhug'],NX=['Ver el álbum','Abrir su carta','Ver mis regalos','Pedir un deseo'];
+const menu=()=>{const F=free(),fin=stp.s>3;$('menu').hidden=F&&!fin;$('open').hidden=!fin;
+ GM.forEach((id,i)=>{const b=$(id),c=b.classList,dn=i<stp.g;c.toggle('done',dn);c.toggle('lk',!fin&&i>stp.g);c.toggle('now',!fin&&i==stp.g);b.firstChild.textContent=dn?'✓':i+1});
+ $('mid').hidden=!(F&&on.size==12&&!fin);$('mid').textContent=NX[Math.min(stp.s,3)];$('close').hidden=$('again').hidden=!fin};
+const won1=n=>{if(stp.g<n){stp.g=n;keep();menu();if(!free())$('wish').textContent=SAY[n]}};
+const stage=n=>{if(stp.s<n){stp.s=n;keep()}menu()};
+const paint=()=>{for(let i=0;i<12;i++)$('g'+i).classList.toggle('on',on.has(i));menu()};
 $('grapes').addEventListener('click',e=>{const b=e.target.closest('.g');if(!b)return;if(!free()){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('wish').textContent='Todavía no, bebé. Las uvas son a las 12.';return}const i=+b.id.slice(1),fresh=!on.has(i);on.add(i);$('wish').textContent=W[i];paint();save();
  if(fresh&&on.size==12)show();else boom()});
 const roll=$('roll'),at=()=>Math.round(roll.scrollLeft/(roll.clientWidth||1));
@@ -240,18 +251,19 @@ roll.addEventListener('scroll',mark,{passive:true});
 $('prev').onclick=()=>turn(at()-1);$('next').onclick=()=>turn(at()+1);
 $('album').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();turn(at()+d)}});
 $('open').onclick=()=>{if(!free()){const b=$('open');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('wish').textContent='Todavía no, bebé. El álbum también se abre a las 12.';return}$('album').showModal();const top=()=>{roll.scrollTo({left:0,behavior:'instant'});mark()};$('next').focus({preventScroll:true});top();requestAnimationFrame(top);setTimeout(top,80)};
-$('mid').onclick=()=>{if(free())$('letter').showModal()};
+$('mid').onclick=()=>{if(!free())return;[()=>$('open').onclick(),()=>$('letter').showModal(),()=>$('vales').showModal(),()=>$('deseo').showModal()][Math.min(stp.s,3)]()};
+$('menu').addEventListener('click',e=>{const b=e.target.closest('.lk');if(!b)return;e.stopImmediatePropagation();e.preventDefault();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('wish').textContent='Van en orden, bebé. Primero: '+$(GM[stp.g]).lastChild.textContent.toLowerCase()+'.'},true);
 $('album').addEventListener('close',()=>$('vid').pause());
 const free=()=>NOW()>=ME;
-$('toletter').onclick=()=>{if(free()){$('album').close();if(on.size==12)$('letter').showModal()}else{const b=$('toletter');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('lock').textContent='Todavía no, bebé. Falta poquito.'}};
+$('toletter').onclick=()=>{if(free()){$('album').close();if(on.size==12){stage(1);$('letter').showModal()}}else{const b=$('toletter');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('lock').textContent='Todavía no, bebé. Falta poquito.'}};
 $('close').onclick=()=>{$('letter').close();show()};
 const V=[['Vale por un abrazo','El que le quedé debiendo a medianoche. Largo y sin prisa.'],['Vale por nuestra primera foto juntos','Para completar el álbum.'],['Vale por muchas citas','Válido todo 2027. Se puede cobrar más de una vez.']];
 const won=new Set();
 const tix=()=>{$('tks').innerHTML=V.map(([a,b],i)=>won.has(i)?`<div class="tk" id="t${i}" tabindex="-1"><b>${a}</b><span>${b}</span><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Amor, quiero cobrar mi "+a.toLowerCase()+" 🍇")}">Cobrar</a></div>`:`<button class="tk hid" id="t${i}"><b>Regalo ${i+1}</b><span>Toque para abrir</span></button>`).join('')};tix();
 $('tks').onclick=e=>{const b=e.target.closest('.tk.hid');if(!b)return;won.add(+b.id.slice(1));tix();$(b.id).focus({preventScroll:true})};
-$('gift').onclick=()=>{$('letter').close();$('vales').showModal()};
-$('vclose').onclick=()=>{$('vales').close();$('deseo').showModal()};
-$('again').onclick=()=>{$('letter').close();won.clear();tix();on.clear();paint();save();$('wish').textContent=GO};
+$('gift').onclick=()=>{stage(2);$('letter').close();$('vales').showModal()};
+$('vclose').onclick=()=>{stage(3);$('vales').close();$('deseo').showModal()};
+$('again').onclick=()=>{$('letter').close();won.clear();tix();stp.s=0;keep();on.clear();paint();save();$('wish').textContent=GO};
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelector('main').addEventListener('pointerdown',e=>{if(!e.target.closest('button'))boom(false,e.clientX,e.clientY+scrollY)});
 // juego
@@ -263,20 +275,20 @@ const step=t=>{if(!$('game').open){going=false;return}
  gx.globalAlpha=1;F=F.filter(f=>f.y<gh+40&&(f.d>0||!f.hit));requestAnimationFrame(step)};
 $('bgame').onclick=()=>{$('game').showModal();const d=Math.min(devicePixelRatio||1,2);gw=gc.clientWidth;gh=gc.clientHeight;gc.width=gw*d;gc.height=gh*d;gx.setTransform(d,0,0,d,0,0);F=[];got=0;born=0;$('gmsg').textContent='Tóquelos antes de que se caigan.';if(!going){going=true;requestAnimationFrame(step)}};
 gc.onpointerdown=e=>{const b=gc.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const f=F.filter(f=>!f.hit&&Math.hypot(f.x-x,f.y-y)<f.r+20).pop();if(!f||got>=16)return;f.hit=1;f.d=1;got++;if(ac)ring(67+[0,2,4,5,7,9,11,12][got%8],.14,.8);
- $('gmsg').textContent=got<16?got+' de 16':'¡16 de 16! Como el 16 de septiembre, el día que empezamos.';if(got==16)for(let i=0;i<14;i++)F.push({x:Math.random()*gw,y:Math.random()*gh*.7,v:.800,r:16,c:'#ff7d8c',d:0})};
+ $('gmsg').textContent=got<16?got+' de 16':'¡16 de 16! Como el 16 de septiembre, el día que empezamos.';if(got==16)won1(1);if(got==16)for(let i=0;i<14;i++)F.push({x:Math.random()*gw,y:Math.random()*gh*.7,v:.800,r:16,c:'#ff7d8c',d:0})};
 // raspadito
 const fo=$('foil'),fx=fo.getContext('2d');let rub=new Set(),pv=null;
 $('bscr').onclick=()=>{$('scratch').showModal();const b=fo.getBoundingClientRect();fo.width=b.width;fo.height=b.height;fo.style.opacity=1;fo.style.pointerEvents='auto';rub=new Set();fx.globalCompositeOperation='source-over';const g=fx.createLinearGradient(0,0,b.width,b.height);g.addColorStop(0,'#c9788a');g.addColorStop(.5,'#f0b3b9');g.addColorStop(1,'#b85f76');fx.fillStyle=g;fx.fillRect(0,0,b.width,b.height);for(let y=24;y<b.height;y+=44)for(let x=(y/44|0)%2?24:50;x<b.width;x+=54)heart(fx,x,y,8,'#ffffff55');fx.globalCompositeOperation='destination-out';fx.lineWidth=46;fx.lineCap='round'};
-const rubAt=e=>{const b=fo.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;fx.beginPath();fx.moveTo(pv?pv[0]:x,pv?pv[1]:y);fx.lineTo(x+.1,y);fx.stroke();pv=[x,y];rub.add((x/30|0)+'_'+(y/30|0));if(rub.size>fo.width*fo.height/900*.5){fo.style.opacity=0;fo.style.pointerEvents='none'}};
+const rubAt=e=>{const b=fo.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;fx.beginPath();fx.moveTo(pv?pv[0]:x,pv?pv[1]:y);fx.lineTo(x+.1,y);fx.stroke();pv=[x,y];rub.add((x/30|0)+'_'+(y/30|0));if(rub.size>fo.width*fo.height/900*.5){fo.style.opacity=0;fo.style.pointerEvents='none';won1(2)}};
 fo.onpointerdown=e=>{pv=null;try{fo.setPointerCapture(e.pointerId)}catch{}rubAt(e)};fo.onpointermove=e=>{if(pv&&e.buttons)rubAt(e)};fo.onpointerup=()=>{pv=null};
 // abrazo
 let hv=0,hd=false,ht=0;const lvl=()=>$('fill').setAttribute('y',180-hv*178);
-const pump=t=>{const dt=Math.min(50,t-ht);ht=t;hv=Math.max(0,Math.min(1,hv+(hd?dt/2800:-dt/900)));lvl();if(hv>=1){hd=false;$('hmsg').textContent='Abrazo enviado. Hasta aquí lo sentí.';$('hwa').hidden=false;try{navigator.vibrate?.([80,60,160])}catch{}if(ac)[72,76,79,84].forEach((m,i)=>setTimeout(()=>ring(m,.14,1.800),i*130));return}if(hd||hv>0)requestAnimationFrame(pump)};
+const pump=t=>{const dt=Math.min(50,t-ht);ht=t;hv=Math.max(0,Math.min(1,hv+(hd?dt/2800:-dt/900)));lvl();if(hv>=1){hd=false;$('hmsg').textContent='Abrazo enviado. Hasta aquí lo sentí.';$('hwa').hidden=false;won1(3);t0=t0||Date.now();try{navigator.vibrate?.([80,60,160])}catch{}if(ac)[72,76,79,84].forEach((m,i)=>setTimeout(()=>ring(m,.14,1.800),i*130));return}if(hd||hv>0)requestAnimationFrame(pump)};
 const press=e=>{e.preventDefault();if(hd||hv>=1)return;const idle=hv==0;hd=true;if(idle){ht=performance.now();requestAnimationFrame(pump)}},rel=()=>{hd=false};
 const hb=$('hold');hb.onpointerdown=press;hb.onpointerup=hb.onpointercancel=hb.onpointerleave=rel;hb.oncontextmenu=e=>e.preventDefault();hb.onkeydown=e=>{if(e.key==' '||e.key=='Enter')press(e)};hb.onkeyup=rel;
 $('bhug').onclick=()=>{hv=0;hd=false;lvl();$('hwa').hidden=true;$('hmsg').textContent='Deje el dedo en el corazón hasta que se llene.';$('hug').showModal()};
 // deseo
-$('dgo').onclick=()=>{const e=$('dtext');if(!e.value.trim()){e.focus();return}e.value='';$('deseo').close();scrollTo(0,0);const q=document.createElement('i');q.className='star';document.body.append(q);$('wish').textContent='Su deseo ya va para el cielo.';setTimeout(()=>{q.remove();show()},still?50:4300)};
+$('dgo').onclick=()=>{const e=$('dtext');if(!e.value.trim()){e.focus();return}e.value='';$('deseo').close();stage(4);scrollTo(0,0);const q=document.createElement('i');q.className='star';document.body.append(q);$('wish').textContent='Su deseo ya va para el cielo.';setTimeout(()=>{q.remove();show()},still?50:4300)};
 const ME=Date.UTC(2027,0,1,6);
 const f=z=>new Intl.DateTimeFormat('es-SV',{timeZone:z,hour:'numeric',minute:'2-digit',hour12:true});
 const fa=f('America/El_Salvador');
@@ -285,7 +297,7 @@ let last=NOW();
 const days=n=>Math.floor((n-6*36e5)/864e5)-Date.UTC(2025,8,16)/864e5;
 const clock=()=>{const n=NOW();$('dn').textContent=days(n);$('dl').textContent=Math.max(472,days(n));$('ta').textContent=fa.format(n);
  $('count').textContent=n<ME?`Nuestro 2027 llega en ${left(ME-n)}`:'Ya es 2027, bebé';
- $('toletter').classList.toggle('shut',!free());$('toletter').textContent=!free()?'Las uvas en '+left(ME-n):on.size<12?'Ir a las uvas':'Abrir la carta';$('grapes').classList.toggle('shut',!free());$('open').classList.toggle('shut',!free());const ot=free()?'Ver el álbum':'Álbum a las 12';if($('open').textContent!=ot)$('open').textContent=ot;if(free()){$('lock').textContent='Ya son las 12.';if(!on.size&&$('wish').textContent!=GO)$('wish').textContent=GO}
+ $('toletter').classList.toggle('shut',!free());$('toletter').textContent=!free()?'Las uvas en '+left(ME-n):on.size<12?'Ir a las uvas':'Abrir la carta';$('grapes').classList.toggle('shut',!free());menu();if(free()){$('lock').textContent='Ya son las 12.';if(!on.size&&$('wish').textContent!=GO)$('wish').textContent=GO}
  const sec=Math.ceil((ME-n)/1000),bg=$('big10');
  if(sec>0&&sec<=10&&$('cover').classList.contains('off')){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(bg.textContent!=sec){bg.hidden=false;bg.innerHTML=`<span>${sec}</span>`;if(ac)ring(72,.2,.7)}}else bg.hidden=true;
  if(last<ME&&n>=ME){if($('cover').classList.contains('off')){document.querySelectorAll('dialog[open]').forEach(d=>d.close());show();chimes();$('wish').textContent=GO}}last=n};
@@ -293,7 +305,7 @@ clock();setInterval(clock,1000);
 const ro=new ResizeObserver(size);ro.observe(cv);
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({on:[...on],in:$('cover').classList.contains('off')}));
-const start=d=>{let old=[];try{old=JSON.parse(localStorage.getItem('uvas-ensayo'))||[]}catch{}(d?.on||(NOW()>=ME?old:[])).forEach(i=>on.add(i));if(on.size)$('wish').textContent='Sus deseos siguen aquí.';paint();if(d?.in)enter()};
+const start=d=>{let old=[];try{const q=JSON.parse(localStorage.getItem('x'));if(q){stp.g=q.g|0;if(NOW()>=ME)stp.s=q.s|0;else $('wish').textContent=SAY[stp.g]}}catch{}try{old=JSON.parse(localStorage.getItem('uvas-ensayo'))||[]}catch{}(d?.on||(NOW()>=ME?old:[])).forEach(i=>on.add(i));if(on.size)$('wish').textContent='Sus deseos siguen aquí.';paint();if(d?.in)enter()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
